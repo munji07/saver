@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "age_group": {
+      "minor": ["미자", "미성년자", "미성년", "중고생", "고등학생", "중학생", "18세 미만"],
+      "adult": ["성인", "성년", "18세 이상", "대학생"]
+    },
+    "gender": {
+      "male": ["남", "남자", "남성"],
+      "female": ["여", "여자", "여성"]
+    },
+    "platform": {
+      "tiktok": ["틱톡"],
+      "disboard": ["디스보드"],
+      "discord": ["디스코드"],
+      "instagram": ["인스타", "인스타그램"],
+      "youtube": ["유튜브"],
+      "twitter": ["트위터"],
+      "afreeca": ["아프리카TV", "아프리카"]
+    },
+    "member_type": {
+      "external": ["외부인", "유입", "신규유입"],
+      "regular": ["일반회원", "회원", "정회원"]
+    }
+  },
+  "nickname_field": "nickname"
+}

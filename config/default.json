@@ -1,0 +1,9 @@
+{
+  "joinWindowHours": "24",
+  "ai_enabled": "1",
+  "min_confidence": "0.7",
+  "remove_conflicts": "1",
+  "required_fields": "[\"nickname\",\"age_group\",\"gender\",\"platform\",\"member_type\"]",
+  "check_edits": "1",
+  "success_reaction": ""
+}

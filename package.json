@@ -1,0 +1,18 @@
+{
+  "name": "saver",
+  "version": "1.0.0",
+  "description": "Discord 서버에서 사용자가 작성하는 자기소개 메시지를 AI가 분석하여 정보를 추출하고, 추출한 정보에 맞는 Discord 역할을 자동으로 부여하는 봇을 개발한다.",
+  "main": "index.js",
+  "scripts": {
+    "bot": "node bot/index.js",
+    "deploy": "node bot/deploy.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "discord.js": "^14.29.0",
+    "dotenv": "^18.0.10",
+    "onnxruntime-node": "^1.31.1"
+  }
+}
