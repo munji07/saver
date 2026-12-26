@@ -3,7 +3,7 @@
   "ai_enabled": "1",
   "min_confidence": "0.7",
   "remove_conflicts": "1",
-  "required_fields": "[\"nickname\",\"age_group\",\"gender\",\"platform\",\"member_type\"]",
+  "required_fields": "[\"age_group\",\"gender\"]",
   "check_edits": "1",
   "success_reaction": ""
 }

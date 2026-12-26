@@ -2,7 +2,8 @@ const { db, transaction } = require('../database/sqlite');
 const configService = require('./configService');
 const labels = require('../../ai/dataset/labels.json');
 
-const DEFAULT_REQUIRED_FIELDS = ['nickname', ...Object.keys(labels.fields)];
+// 역할 지급에 실제로 필요한 자기소개 항목만 필수로 검사한다.
+const DEFAULT_REQUIRED_FIELDS = ['age_group', 'gender'];
 const DEFAULT_MIN_CONFIDENCE = 0.7;
 
 const listStmt = db.prepare('SELECT field, value, role_id FROM role_mappings WHERE guild_id = ? ORDER BY field, value');
@@ -32,7 +33,14 @@ function getRequiredFields(guildId) {
   if (!raw) return DEFAULT_REQUIRED_FIELDS;
   try {
     const arr = JSON.parse(raw);
-    return Array.isArray(arr) ? arr : DEFAULT_REQUIRED_FIELDS;
+    if (!Array.isArray(arr)) return DEFAULT_REQUIRED_FIELDS;
+
+    // 이전 버전의 기본값이 저장된 서버는 새 기본값으로 자연스럽게 전환한다.
+    const legacyDefaults = ['nickname', ...Object.keys(labels.fields)];
+    if (legacyDefaults.length === arr.length && legacyDefaults.every((field) => arr.includes(field))) {
+      return DEFAULT_REQUIRED_FIELDS;
+    }
+    return arr;
   } catch {
     return DEFAULT_REQUIRED_FIELDS;
   }
